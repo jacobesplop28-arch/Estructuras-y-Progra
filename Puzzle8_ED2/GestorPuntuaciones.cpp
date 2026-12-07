@@ -5,10 +5,12 @@
 #include <stdexcept>
 
 namespace Puzzle8 {
-    GestorPuntuaciones::GestorPuntuaciones(const std::string& ruta) : rutaArchivo(ruta), lista(nullptr), cantidad(0), capacidad(16) {
+    GestorPuntuaciones::GestorPuntuaciones(const std::string& ruta)
+        : rutaArchivo(ruta), lista(nullptr), cantidad(0), capacidad(16) {
         lista = new RegistroJugador[capacidad];
         cargar();
     }
+
     GestorPuntuaciones::~GestorPuntuaciones() {
         delete[] lista;
     }
@@ -20,6 +22,7 @@ namespace Puzzle8 {
         delete[] lista;
         lista = nueva;
     }
+
     std::string GestorPuntuaciones::obtenerFechaActual() const {
         std::time_t t = std::time(nullptr);
         std::tm* tmPtr = std::localtime(&t);
@@ -27,6 +30,7 @@ namespace Puzzle8 {
         std::strftime(buf, sizeof(buf), "%Y-%m-%d", tmPtr);
         return std::string(buf);
     }
+
     void GestorPuntuaciones::ordenarDescendente() {
         for (int i = 1; i < cantidad; ++i) {
             RegistroJugador clave = lista[i];
@@ -38,10 +42,12 @@ namespace Puzzle8 {
             lista[j + 1] = clave;
         }
     }
+
     void GestorPuntuaciones::cargar() {
         cantidad = 0;
         std::ifstream arch(rutaArchivo);
         if (!arch.is_open()) return;
+
         std::string linea;
         while (std::getline(arch, linea)) {
             if (linea.empty()) continue;
@@ -59,6 +65,7 @@ namespace Puzzle8 {
         }
         ordenarDescendente();
     }
+
     void GestorPuntuaciones::guardar() const {
         std::ofstream arch(rutaArchivo);
         if (!arch.is_open()) {
@@ -68,8 +75,10 @@ namespace Puzzle8 {
             arch << lista[i].alias << "|" << lista[i].puntos << "|" << lista[i].fecha << "\n";
         }
     }
+
     void GestorPuntuaciones::registrarPuntos(const std::string& alias, int puntosGanados) {
         if (alias.empty() || puntosGanados <= 0) return;
+
         std::string fechaHoy = obtenerFechaActual();
         for (int i = 0; i < cantidad; ++i) {
             if (lista[i].alias == alias) {
@@ -80,6 +89,7 @@ namespace Puzzle8 {
                 return;
             }
         }
+
         if (cantidad == capacidad) redimensionar();
         lista[cantidad].alias = alias;
         lista[cantidad].puntos = puntosGanados;
@@ -88,6 +98,7 @@ namespace Puzzle8 {
         ordenarDescendente();
         guardar();
     }
+
     const RegistroJugador& GestorPuntuaciones::getRegistro(int indice) const {
         if (indice < 0 || indice >= cantidad) {
             throw std::out_of_range("Indice de registro fuera de rango.");

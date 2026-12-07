@@ -3,9 +3,9 @@
 
 namespace Puzzle8 {
     /**
-    * @class Tablero
-    * @brief Representa el estado de una cuadricula 3x3 del juego 8-puzzle.
-    */
+     * @class Tablero
+     * @brief Representa el estado de una cuadricula 3x3 del juego 8-puzzle.
+     */
     class Tablero {
         private:
             int m[3][3];
@@ -34,6 +34,12 @@ namespace Puzzle8 {
             /** @brief Compara si dos tableros tienen exactamente la misma configuracion. */
             bool esIgual(const Tablero& otro) const;
 
+            /** @brief Sobrecarga del operador == para comparar igualdad entre dos tableros. */
+            bool operator==(const Tablero& otro) const;
+
+            /** @brief Sobrecarga del operador != para comparar desigualdad entre dos tableros. */
+            bool operator!=(const Tablero& otro) const;
+
             /** @brief Calcula la heuristica de Distancia Manhattan respecto a un tablero meta. */
             int distanciaManhattan(const Tablero& meta) const;
 
@@ -41,5 +47,4 @@ namespace Puzzle8 {
             bool esResolubleHacia(const Tablero& meta) const;
     };
 } // namespace Puzzle8
-
 #endif
